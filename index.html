@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Grading System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple animation for the result display */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md mx-4">
+        <!-- Main Title -->
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Marks Grading System</h1>
+        
+
+        <!-- Input Section -->
+        <div class="mb-4">
+            <label for="marks" class="block text-gray-700 text-sm font-medium mb-2">Enter Marks (0-100):</label>
+            <input type="number" id="marks" placeholder="e.g., 85" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+        </div>
+
+        <!-- Button to Trigger Grading -->
+        <button onclick="calculateGrade()" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 shadow-md">
+            Calculate Grade
+        </button>
+
+        <!-- Result Display Area -->
+        <div id="result-container" class="mt-6 text-center">
+            <p id="result" class="text-xl font-semibold text-gray-800"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- Function to Calculate and Display the Grade ---
+        function calculateGrade() {
+            // Get the input element and the result display element
+            const marksInput = document.getElementById('marks');
+            const resultDisplay = document.getElementById('result');
+            const resultContainer = document.getElementById('result-container');
+
+            // Clear previous result and animation
+            resultDisplay.textContent = '';
+            resultDisplay.className = 'text-xl font-semibold'; // Reset class
+            resultContainer.classList.remove('fade-in');
+
+
+            // Get the value from the input and convert it to a number
+            const marks = parseFloat(marksInput.value);
+
+            // --- Input Validation ---
+            if (isNaN(marks) || marks < 0 || marks > 100) {
+                resultDisplay.textContent = 'Please enter a valid mark between 0 and 100.';
+                resultDisplay.classList.add('text-red-500');
+                resultContainer.classList.add('fade-in');
+                return; // Stop the function if input is invalid
+            }
+
+            // --- Grading Logic ---
+            let grade = '';
+            let gradeColor = '';
+
+            if (marks > 90) {
+                grade = 'A+';
+                gradeColor = 'text-green-500';
+            } else if (marks > 80) {
+                grade = 'A';
+                gradeColor = 'text-green-400';
+            } else if (marks > 70) {
+                grade = 'B';
+                gradeColor = 'text-blue-500';
+            } else if (marks > 60) {
+                grade = 'C';
+                gradeColor = 'text-yellow-500';
+            } else if (marks > 50) {
+                grade = 'D';
+                gradeColor = 'text-orange-500';
+            } else if (marks >= 40) {
+                grade = 'E';
+                gradeColor = 'text-red-400';
+            } else {
+                grade = 'F';
+                gradeColor = 'text-red-600';
+            }
+
+            // --- Display the Result ---
+            resultDisplay.textContent = `Your Grade is: ${grade}`;
+            resultDisplay.classList.add(gradeColor);
+            resultContainer.classList.add('fade-in'); // Add animation class
+            
+        }
+
+        // Add event listener to the input field to allow pressing Enter
+        document.getElementById('marks').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                calculateGrade();
+            }
+        });
+    </script>
+
+</body>
+</html>
